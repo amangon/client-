@@ -1,0 +1,98 @@
+
+ // use prisma-8
+
+capabilities {
+  +postgres18
+  +postgresDriver
+}
+
+enum ClientStatus {
+  ACTIVE
+  INACTIVE
+  LEAD
+}
+
+enum ProjectStatus {
+  PLANNING
+  IN_PROGRESS
+  ON_HOLD
+  COMPLETED
+  CANCELLED
+}
+
+enum WebsiteStatus {
+  DEVELOPMENT
+  LIVE
+  MAINTENANCE
+  OFFLINE
+}
+
+model Client {
+  id           String       @id @onCreate(uuid())
+  name         String
+  email        String?
+  phone        String?
+  company      String?
+  businessType String?
+  status       ClientStatus @default(ACTIVE)
+  notes        String?
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @onCreate(now()) @onUpdate(now())
+
+  websites     Website[]
+  projects     Project[]
+
+  @@index([name])
+  @@index([email])
+  @@index([status])
+}
+
+model Website {
+  id        String        @id @onCreate(uuid())
+  name      String
+  url       String
+  domain    String?
+  hosting   String?
+  status    WebsiteStatus @default(DEVELOPMENT)
+  notes     String?
+  clientId  String
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @onCreate(now()) @onUpdate(now())
+
+  client    Client        @relation(fields: [clientId], references: [id], onDelete: Cascade)
+
+  @@index([clientId])
+}
+
+model Project {
+  id          String        @id @onCreate(uuid())
+  name        String
+  description String?
+  techStack   String?
+  githubUrl   String?
+  status      ProjectStatus @default(PLANNING)
+  progress    Int           @default(0)
+  deadline    DateTime?
+  clientId    String
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @onCreate(now()) @onUpdate(now())
+
+  client      Client        @relation(fields: [clientId], references: [id], onDelete: Cascade)
+
+  @@index([clientId])
+  @@index([status])
+}
+
+model AppSettings {
+  id                 String   @id
+  workspaceName      String   @default("ClientWorks CRM")
+  adminName          String   @default("Workspace Admin")
+  adminEmail         String   @default("")
+  adminPhone         String   @default("")
+  businessName       String   @default("")
+  timezone           String   @default("Asia/Kolkata")
+  accentColor        String   @default("lavender")
+  emailNotifications Boolean  @default(true)
+  dashboardAlerts    Boolean  @default(true)
+  updatedAt          DateTime @onCreate(now()) @onUpdate(now())
+}
