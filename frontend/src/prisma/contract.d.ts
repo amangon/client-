@@ -18,9 +18,9 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'c58f25a1b454555b714cd946403d08d8c731acb05b50ddb44ccd1c339b8b50ad'>;
+  StorageHashBase<'374b3fadea5712273ffdf4e2d9c089e7f78ebd19ebe16095c7ba4976a041a7a3'>;
 export type ExecutionHash =
-  ExecutionHashBase<'45901edcdfb4292cb13d732531d854e430ba30240cadd6216cb4462421f002f1'>;
+  ExecutionHashBase<'2ea376dc697e5276fe514bd004e48813f4463f60367f9bbcf5150014a6321507'>;
 export type ProfileHash =
   ProfileHashBase<'920532fde7341fbe4f5288c999ab3fa01252b7c83634ff4234ad3e8c751e2cc7'>;
 
@@ -393,9 +393,23 @@ export namespace Models {
     phone: FieldOutputTypes['public']['Client']['phone'];
     status: FieldOutputTypes['public']['Client']['status'];
     updatedAt: FieldOutputTypes['public']['Client']['updatedAt'];
+    credentials: public_ClientCredential[];
     projects: public_Project[];
     websites: public_Website[];
-    readonly [RelationKeys]?: 'projects' | 'websites';
+    readonly [RelationKeys]?: 'credentials' | 'projects' | 'websites';
+  };
+  export type public_ClientCredential = {
+    clientId: FieldOutputTypes['public']['ClientCredential']['clientId'];
+    createdAt: FieldOutputTypes['public']['ClientCredential']['createdAt'];
+    id: FieldOutputTypes['public']['ClientCredential']['id'];
+    label: FieldOutputTypes['public']['ClientCredential']['label'];
+    notes: FieldOutputTypes['public']['ClientCredential']['notes'];
+    password: FieldOutputTypes['public']['ClientCredential']['password'];
+    updatedAt: FieldOutputTypes['public']['ClientCredential']['updatedAt'];
+    url: FieldOutputTypes['public']['ClientCredential']['url'];
+    username: FieldOutputTypes['public']['ClientCredential']['username'];
+    client: public_Client;
+    readonly [RelationKeys]?: 'client';
   };
   export type public_Project = {
     clientId: FieldOutputTypes['public']['Project']['clientId'];
@@ -432,6 +446,7 @@ export declare const models: {
   public: {
     AppSettings: Models.public_AppSettings;
     Client: Models.public_Client;
+    ClientCredential: Models.public_ClientCredential;
     Project: Models.public_Project;
     Website: Models.public_Website;
   };
@@ -659,6 +674,91 @@ type ContractBase = Omit<
                 },
               ];
               foreignKeys: readonly [];
+            };
+            readonly ClientCredential: {
+              columns: {
+                readonly clientId: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly createdAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly id: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly label: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly notes: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly password: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly updatedAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly url: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly username: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['id'] };
+              uniques: readonly [];
+              indexes: readonly [
+                {
+                  readonly name: 'ClientCredential_clientId_idx_153a9a49';
+                  readonly prefix: 'ClientCredential_clientId_idx';
+                  readonly columns: readonly ['clientId'];
+                  readonly unique: false;
+                },
+              ];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'ClientCredential';
+                    readonly columns: readonly ['clientId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'Client';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+              ];
             };
             readonly Project: {
               columns: {
@@ -903,6 +1003,10 @@ type ContractBase = Omit<
       readonly model: 'AppSettings';
     };
     readonly Client: { readonly namespace: 'public' & NamespaceId; readonly model: 'Client' };
+    readonly ClientCredential: {
+      readonly namespace: 'public' & NamespaceId;
+      readonly model: 'ClientCredential';
+    };
     readonly Project: { readonly namespace: 'public' & NamespaceId; readonly model: 'Project' };
     readonly Website: { readonly namespace: 'public' & NamespaceId; readonly model: 'Website' };
   };
@@ -1032,6 +1136,17 @@ type ContractBase = Omit<
               };
             };
             readonly relations: {
+              readonly credentials: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'ClientCredential';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['clientId'];
+                };
+              };
               readonly projects: {
                 readonly to: {
                   readonly namespace: 'public' & NamespaceId;
@@ -1069,6 +1184,83 @@ type ContractBase = Omit<
                 readonly phone: { readonly column: 'phone' };
                 readonly status: { readonly column: 'status' };
                 readonly updatedAt: { readonly column: 'updatedAt' };
+              };
+            };
+          };
+          readonly ClientCredential: {
+            readonly fields: {
+              readonly clientId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly label: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly notes: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly password: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly updatedAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly url: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly username: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+            };
+            readonly relations: {
+              readonly client: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Client';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['clientId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'ClientCredential';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly clientId: { readonly column: 'clientId' };
+                readonly createdAt: { readonly column: 'createdAt' };
+                readonly id: { readonly column: 'id' };
+                readonly label: { readonly column: 'label' };
+                readonly notes: { readonly column: 'notes' };
+                readonly password: { readonly column: 'password' };
+                readonly updatedAt: { readonly column: 'updatedAt' };
+                readonly url: { readonly column: 'url' };
+                readonly username: { readonly column: 'username' };
               };
             };
           };
@@ -1366,6 +1558,31 @@ type ContractBase = Omit<
           };
           readonly ref: {
             readonly entry: 'Client';
+            readonly field: 'updatedAt';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'uuidv4'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'ClientCredential';
+            readonly field: 'id';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: {
+            readonly id: 'timestampNow';
+            readonly kind: 'generator';
+            readonly params: { readonly precision: 3 };
+          };
+          readonly onUpdate: {
+            readonly id: 'timestampNow';
+            readonly kind: 'generator';
+            readonly params: { readonly precision: 3 };
+          };
+          readonly ref: {
+            readonly entry: 'ClientCredential';
             readonly field: 'updatedAt';
             readonly namespace: 'public';
           };

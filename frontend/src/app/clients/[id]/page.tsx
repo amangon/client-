@@ -3,6 +3,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import ClientCredentials from "@/components/clients/ClientCredentials";
 import type { Client } from "@/types/client";
 
 type Props = {
@@ -200,6 +201,8 @@ export default function ClientDetailsPage({ params }: Props) {
           {client.notes || "No notes added yet."}
         </p>
       </section>
+
+      <ClientCredentials clientId={client.id} />
 
       <section className="grid gap-4 sm:grid-cols-2">
         <div className="rounded-2xl border bg-white p-6 text-gray-900">

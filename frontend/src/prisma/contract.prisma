@@ -41,6 +41,7 @@ model Client {
 
   websites     Website[]
   projects     Project[]
+  credentials  ClientCredential[]
 
   @@index([name])
   @@index([email])
@@ -81,6 +82,22 @@ model Project {
 
   @@index([clientId])
   @@index([status])
+}
+
+model ClientCredential {
+  id        String   @id @onCreate(uuid())
+  label     String
+  username  String
+  password  String
+  url       String?
+  notes     String?
+  clientId  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @onCreate(now()) @onUpdate(now())
+
+  client    Client   @relation(fields: [clientId], references: [id], onDelete: Cascade)
+
+  @@index([clientId])
 }
 
 model AppSettings {
