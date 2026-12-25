@@ -152,7 +152,7 @@ export default function ClientTable() {
 
         <button
           onClick={() => void loadClients()}
-          className="rounded-lg border px-4 py-2 text-sm hover:bg-gray-100"
+          className="rounded-lg border border-white/10 px-4 py-2 text-sm text-white hover:bg-white/10"
         >
           Refresh
         </button>
@@ -198,7 +198,7 @@ export default function ClientTable() {
       ) : (
         <div className="overflow-x-auto rounded-xl border">
           <table className="w-full text-left text-sm">
-            <thead className="bg-gray-50">
+            <thead className="bg-white/5 text-gray-300">
               <tr>
                 <th className="p-4">Client</th>
                 <th className="p-4">Company</th>
@@ -220,7 +220,7 @@ export default function ClientTable() {
                   <td className="p-4">{client.phone || "—"}</td>
 
                   <td className="p-4">
-                    <span className="rounded-full bg-gray-100 px-3 py-1 text-xs">
+                    <span className="rounded-full border border-violet-500/30 bg-violet-500/20 px-3 py-1 text-xs text-violet-300">
                       {client.status}
                     </span>
                   </td>
@@ -229,7 +229,7 @@ export default function ClientTable() {
                     <div className="flex gap-2">
                       <button
                         onClick={() => setEditing(client)}
-                        className="rounded-md border px-3 py-1.5 hover:bg-gray-100"
+                        className="rounded-md border border-white/10 px-3 py-1.5 text-white hover:bg-white/10"
                       >
                         Edit
                       </button>
@@ -253,7 +253,7 @@ export default function ClientTable() {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
           <form
             onSubmit={updateClient}
-            className="w-full max-w-lg space-y-4 rounded-2xl bg-white p-6 text-gray-900 shadow-xl"
+            className="w-full max-w-lg space-y-4 rounded-2xl border border-white/10 bg-[#111111] p-6 text-white shadow-xl"
           >
             <h3 className="text-xl font-semibold">Edit Client</h3>
 
@@ -324,7 +324,7 @@ export default function ClientTable() {
 
       {deleting && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-          <div className="w-full max-w-md space-y-4 rounded-2xl bg-white p-6 text-gray-900 shadow-xl">
+          <div className="w-full max-w-md space-y-4 rounded-2xl border border-white/10 bg-[#111111] p-6 text-white shadow-xl">
             <h3 className="text-xl font-semibold">Delete Client?</h3>
 
             <p className="text-sm text-gray-600">

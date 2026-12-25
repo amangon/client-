@@ -119,7 +119,7 @@ export default function ClientDetailsPage({ params }: Props) {
         ← Back
       </button>
 
-      <section className="flex flex-col justify-between gap-4 rounded-2xl border bg-white p-6 text-gray-900 sm:flex-row sm:items-center">
+      <section className="flex flex-col justify-between gap-4 rounded-2xl border border-white/10 bg-[#111111] p-6 text-white sm:flex-row sm:items-center">
         <div>
           <p className="text-sm text-gray-500">Client Profile</p>
           <h1 className="mt-2 text-3xl font-bold">{client.name}</h1>
@@ -147,19 +147,19 @@ export default function ClientDetailsPage({ params }: Props) {
       </section>
 
       <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <div className="rounded-xl border bg-white p-5 text-gray-900">
+        <div className="rounded-xl border border-white/10 bg-[#111111] p-5 text-white">
           <p className="text-sm text-gray-500">Status</p>
           <p className="mt-2 font-semibold">{client.status}</p>
         </div>
 
-        <div className="rounded-xl border bg-white p-5 text-gray-900">
+        <div className="rounded-xl border border-white/10 bg-[#111111] p-5 text-white">
           <p className="text-sm text-gray-500">Business Type</p>
           <p className="mt-2 font-semibold">
             {client.businessType || "Not specified"}
           </p>
         </div>
 
-        <div className="rounded-xl border bg-white p-5 text-gray-900">
+        <div className="rounded-xl border border-white/10 bg-[#111111] p-5 text-white">
           <p className="text-sm text-gray-500">Created</p>
           <p className="mt-2 font-semibold">
             {new Date(client.createdAt).toLocaleDateString()}
@@ -167,7 +167,7 @@ export default function ClientDetailsPage({ params }: Props) {
         </div>
       </section>
 
-      <section className="rounded-2xl border bg-white p-6 text-gray-900">
+      <section className="rounded-2xl border border-white/10 bg-[#111111] p-6 text-white">
         <h2 className="text-xl font-semibold">Contact Information</h2>
 
         <div className="mt-5 grid gap-5 sm:grid-cols-2">
@@ -195,7 +195,7 @@ export default function ClientDetailsPage({ params }: Props) {
         </div>
       </section>
 
-      <section className="rounded-2xl border bg-white p-6 text-gray-900">
+      <section className="rounded-2xl border border-white/10 bg-[#111111] p-6 text-white">
         <h2 className="text-xl font-semibold">Client Notes</h2>
         <p className="mt-4 whitespace-pre-wrap text-gray-600">
           {client.notes || "No notes added yet."}
@@ -205,7 +205,7 @@ export default function ClientDetailsPage({ params }: Props) {
       <ClientCredentials clientId={client.id} />
 
       <section className="grid gap-4 sm:grid-cols-2">
-        <div className="rounded-2xl border bg-white p-6 text-gray-900">
+        <div className="rounded-2xl border border-white/10 bg-[#111111] p-6 text-white">
           <h2 className="text-lg font-semibold">Projects</h2>
           <p className="mt-2 text-sm text-gray-500">
             Client projects will appear here after project management is connected.
@@ -218,7 +218,7 @@ export default function ClientDetailsPage({ params }: Props) {
           </button>
         </div>
 
-        <div className="rounded-2xl border bg-white p-6 text-gray-900">
+        <div className="rounded-2xl border border-white/10 bg-[#111111] p-6 text-white">
           <h2 className="text-lg font-semibold">Websites</h2>
           <p className="mt-2 text-sm text-gray-500">
             Client websites will appear here after website management is connected.
