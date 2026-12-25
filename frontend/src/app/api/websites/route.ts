@@ -6,15 +6,15 @@ import { z } from "zod";
 const websiteSchema = z.object({
   name: z.string().trim().min(1, "Website name is required"),
   url: z.string().trim().min(1, "Website URL is required"),
-  domain: z.string().optional(),
-  hosting: z.string().optional(),
+  domain: z.string().nullish(),
+  hosting: z.string().nullish(),
   status: z.enum([
     "DEVELOPMENT",
     "LIVE",
     "MAINTENANCE",
     "OFFLINE",
-  ]).optional(),
-  notes: z.string().optional(),
+  ]).nullish(),
+  notes: z.string().nullish(),
   clientId: z.string().uuid(),
 });
 

@@ -5,18 +5,18 @@ import { z } from "zod";
 
 const projectSchema = z.object({
   name: z.string().trim().min(1, "Project name is required"),
-  description: z.string().optional(),
-  techStack: z.string().optional(),
-  githubUrl: z.string().optional(),
+  description: z.string().nullish(),
+  techStack: z.string().nullish(),
+  githubUrl: z.string().nullish(),
   status: z.enum([
     "PLANNING",
     "IN_PROGRESS",
     "ON_HOLD",
     "COMPLETED",
     "CANCELLED",
-  ]).optional(),
-  progress: z.number().min(0).max(100).optional(),
-  deadline: z.string().optional().or(z.literal("")),
+  ]).nullish(),
+  progress: z.number().min(0).max(100).nullish(),
+  deadline: z.string().nullish().or(z.literal("")),
   clientId: z.string().uuid(),
 });
 
